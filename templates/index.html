@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coders of Bangalore - Instagram Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🚀 Coders of Bangalore</h1>
+                <p>Instagram Analytics Dashboard</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <ul>
+                <li><a href="#analytics" class="nav-link active" data-section="analytics">Analytics</a></li>
+                <li><a href="#users" class="nav-link" data-section="users">Users</a></li>
+                <li><a href="#search" class="nav-link" data-section="search">Search</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Analytics Section -->
+            <section id="analytics" class="section active">
+                <h2>📊 Analytics Dashboard</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <h3>Total Users</h3>
+                        <p class="stat-value" id="totalUsers">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📸</div>
+                        <h3>Total Categories</h3>
+                        <p class="stat-value" id="totalCategories">-</p>
+                    </div>
+                </div>
+
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <h3>🏆 Most Posts</h3>
+                        <div id="maxPosts" class="insight-content">
+                            <p class="loading">Loading...</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <h3>⭐ Most Followers</h3>
+                        <div id="maxFollowers" class="insight-content">
+                            <p class="loading">Loading...</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <h3>🔗 Most Following</h3>
+                        <div id="maxFollowing" class="insight-content">
+                            <p class="loading">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="categories-section">
+                    <h3>📂 Categories Distribution</h3>
+                    <div id="categoriesList" class="categories-list">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users" class="section">
+                <h2>👥 All Users</h2>
+                
+                <div class="users-controls">
+                    <div class="sort-container">
+                        <label for="sortSelect">Sort by:</label>
+                        <select id="sortSelect">
+                            <option value="username">Username</option>
+                            <option value="followers">Followers</option>
+                            <option value="posts">Posts</option>
+                            <option value="following">Following</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="usersList" class="users-list">
+                    <p class="loading">Loading users...</p>
+                </div>
+            </section>
+
+            <!-- Search Section -->
+            <section id="search" class="section">
+                <h2>🔍 Search Users</h2>
+                
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search by username or name..."
+                        class="search-input"
+                    >
+                    <button id="searchBtn" class="search-btn">Search</button>
+                </div>
+
+                <div id="searchResults" class="search-results">
+                    <p class="info">Enter a search term to find users</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Coders of Bangalore. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
